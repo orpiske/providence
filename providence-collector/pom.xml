@@ -21,12 +21,6 @@
 
         <dependency>
             <groupId>org.providence</groupId>
-            <artifactId>providence-twitter</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.providence</groupId>
             <artifactId>providence-pushover</artifactId>
             <version>${project.version}</version>
         </dependency>

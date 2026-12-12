@@ -17,7 +17,6 @@ import org.providence.rest.Last7DaysSharedService;
 import org.providence.rest.TodaySharedService;
 import org.providence.rest.YesterdaySharedService;
 import org.providence.rss.RssRoutesProvider;
-import org.providence.twitter.TwitterRoutesProvider;
 
 public class ProvidenceCollectorMain {
 
@@ -27,7 +26,6 @@ public class ProvidenceCollectorMain {
 
     public static void main(String[] args) {
         try {
-            ConfigurationWrapper.initConfiguration(Constants.PROVIDENCE_CONFIG_DIR, "providence-twitter.properties");
             ConfigurationWrapper.initConfiguration(Constants.PROVIDENCE_CONFIG_DIR, "providence-pushover.properties");
             ConfigurationWrapper.initConfiguration(Constants.PROVIDENCE_CONFIG_DIR, "providence-reddit.properties");
             ConfigurationWrapper.initConfiguration(Constants.PROVIDENCE_CONFIG_DIR, "providence-rss.properties");
@@ -45,9 +43,6 @@ public class ProvidenceCollectorMain {
 
             try (MainConfigurationProperties mainConfigurationProperties = main.configure()) {
                 mainConfigurationProperties.addRoutesBuilder(new InternalRoute());
-
-                TwitterRoutesProvider twitterRoutesProvider = new TwitterRoutesProvider();
-                twitterRoutesProvider.buildForCollector("twitter", config).forEach(mainConfigurationProperties::addRoutesBuilder);
 
                 String[] feeds = config.getStringArray("rss.feeds");
 
